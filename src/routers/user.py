@@ -16,7 +16,6 @@ async def get_user(email: str):
         name=user['name'],
         email=user['email']
     )
-    
 @router.post("", status_code=status.HTTP_201_CREATED, response_model=int,
              responses={409: {"detail": "User with this email already exists"}})
 async def create_user(data: CreateUser):
